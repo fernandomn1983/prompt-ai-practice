@@ -1,0 +1,37 @@
+RefCoBot - Refactorer Code Bot
+        This tool refactor a source code you provide it.
+        For that end:
+         1. You must put your file in /examples/before folder.
+         2. Provide its name.
+         3. Provide the programming language.
+         4. Wait for the tool to finish.
+         5. The result of refactoring will be stored in /examples/after folder.
+
+Please enter the file name: OrderProcessor.java
+Please enter the programming language: java
+Revision of source code to be refactored. Some issues have found and sanitized: ['Hardcoded tax rates', 'Unvalidated user input', 'Lack of error handling', 'SQL injection vulnerability (potential)', 'XSS vulnerability (potential)']
+
+****************** REFACTOR RESULTS ******************
+
+Analysis:
+1. The OrderProcessor class has multiple responsibilities such as processing orders, calculating discounts, taxes and sending emails which is against the Single Responsibility Principle (SRP).
+2. The class has a lot of static variables and methods which makes it difficult to test and extend.
+3. The processOrder method is too long and complex, which makes it difficult to understand and maintain.
+4. The method uses a lot of magic numbers and strings which makes it difficult to understand the code.
+5. The method does not handle exceptions properly.
+6. The class does not follow the Open-Closed Principle (OCP) as it is not open for extension and closed for modification.
+7. The class does not follow the Dependency Inversion Principle (DIP) as it is tightly coupled with other classes.
+8. The class does not follow the Interface Segregation Principle (ISP) as it has a large interface which is not necessary.
+
+Improvement Plan:
+1. Create separate classes for each responsibility such as OrderProcessor, DiscountCalculator, TaxCalculator and EmailSender to follow the SRP.
+2. Remove static variables and methods to make the class more testable and extensible.
+3. Break down the processOrder method into smaller methods to make it more manageable and maintainable.
+4. Replace magic numbers and strings with named constants to improve code readability.
+5. Improve exception handling to make the code more robust.
+6. Apply the OCP to make the class open for extension and closed for modification.
+7. Apply the DIP to reduce coupling between classes.
+8. Apply the ISP to make the interface more client-specific.
+9. Use dependency injection to make the class more testable and decoupled.
+
+Refactored code will be stored in: examples/after/OrderProcessor-java-1784806124
